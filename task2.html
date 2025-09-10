@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-Commerce</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f8f8f8; }
+    header { background:#333; color:#fff; padding:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+    header h1 { margin:0; }
+    nav button { background:#ffd700; border:none; padding:0.5rem 1rem; font-weight:bold; cursor:pointer; border-radius:5px; margin-left:5px; }
+    .container { padding:1.5rem; display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap:1rem; }
+    .card { background:#fff; border-radius:8px; padding:1rem; box-shadow:0 4px 8px rgba(0,0,0,0.1); text-align:center; }
+    .card img { width:100%; height:200px; object-fit:cover; border-radius:8px; }
+    .btn { margin-top:0.5rem; display:inline-block; padding:0.5rem 1rem; background:#3498db; color:#fff; border:none; border-radius:5px; cursor:pointer; }
+    .btn:hover { background:#2980b9; }
+    #cart { background:#fff; padding:1rem; margin:1rem; border-radius:8px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+    #cart ul { padding-left:20px; }
+    #loginModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; }
+    .modal-content { background:#fff; padding:2rem; border-radius:10px; text-align:center; width:300px; }
+    input { width:100%; padding:0.5rem; margin:0.5rem 0; border:1px solid #ccc; border-radius:5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛍 Mini E-Commerce</h1>
+    <nav>
+      <button onclick="openLogin()">Login</button>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <section>
+    <h2 style="text-align:center; margin-top:1rem;">Products</h2>
+    <div class="container" id="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512499617640-c2f999098aa4?w=400&auto=format&fit=crop" alt="Wireless Headphones">
+        <h3>Wireless Headphones</h3>
+        <p>₹1500</p>
+        <button class="btn" onclick="addToCart('Wireless Headphones',1500)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&auto=format&fit=crop" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p>₹2500</p>
+        <button class="btn" onclick="addToCart('Smart Watch',2500)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1586872385342-4c4b94e5b5a2?w=400&auto=format&fit=crop" alt="Running Shoes">
+        <h3>Running Shoes</h3>
+        <p>₹1200</p>
+        <button class="btn" onclick="addToCart('Running Shoes',1200)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1520962919960-20d6b0f94c83?w=400&auto=format&fit=crop" alt="Casual T-Shirt">
+        <h3>Casual T-Shirt</h3>
+        <p>₹600</p>
+        <button class="btn" onclick="addToCart('Casual T-Shirt',600)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975922071-a9d6a1a3f1e3?w=400&auto=format&fit=crop" alt="Winter Jacket">
+        <h3>Winter Jacket</h3>
+        <p>₹1800</p>
+        <button class="btn" onclick="addToCart('Winter Jacket',1800)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1549298522-861f2f8a42e5?w=400&auto=format&fit=crop" alt="Blue Jeans">
+        <h3>Blue Jeans</h3>
+        <p>₹1000</p>
+        <button class="btn" onclick="addToCart('Blue Jeans',1000)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1574312844577-49f3e4e9414a?w=400&auto=format&fit=crop" alt="Pack of Socks">
+        <h3>Pack of Socks</h3>
+        <p>₹250</p>
+        <button class="btn" onclick="addToCart('Pack of Socks',250)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400&auto=format&fit=crop" alt="Cheese Burger">
+        <h3>Cheese Burger</h3>
+        <p>₹150</p>
+        <button class="btn" onclick="addToCart('Cheese Burger',150)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1606788075761-1f7c1df6a3a5?w=400&auto=format&fit=crop" alt="Veg Pizza">
+        <h3>Veg Pizza</h3>
+        <p>₹300</p>
+        <button class="btn" onclick="addToCart('Veg Pizza',300)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1617196039898-8901f0e45f44?w=400&auto=format&fit=crop" alt="Ice Cream">
+        <h3>Ice Cream</h3>
+        <p>₹120</p>
+        <button class="btn" onclick="addToCart('Ice Cream',120)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1550549929-11f4d922a84a?w=400&auto=format&fit=crop" alt="Hot Coffee">
+        <h3>Hot Coffee</h3>
+        <p>₹80</p>
+        <button class="btn" onclick="addToCart('Hot Coffee',80)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1627915998188-466d6d7c9a66?w=400&auto=format&fit=crop" alt="Box of Donuts">
+        <h3>Box of Donuts</h3>
+        <p>₹400</p>
+        <button class="btn" onclick="addToCart('Box of Donuts',400)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cart">
+    <h2>🛒 Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <p><strong>Total: ₹<span id="total">0</span></strong></p>
+  </section>
+
+  <div id="loginModal">
+    <div class="modal-content">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Enter username">
+      <input type="password" id="password" placeholder="Enter password">
+      <button class="btn" onclick="login()">Login</button>
+      <button class="btn" style="background:#e74c3c" onclick="closeLogin()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    function addToCart(product, price) {
+      if (!localStorage.getItem("user")) {
+        alert("Please login first!");
+        openLogin();
+        return;
+      }
+      cart.push({product, price});
+      displayCart();
+    }
+    function displayCart() {
+      let cartItems = document.getElementById("cartItems");
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        cartItems.innerHTML += `<li>${item.product} - ₹${item.price}</li>`;
+        total += item.price;
+      });
+      document.getElementById("total").innerText = total;
+    }
+
+    // Login System
+    function openLogin() { document.getElementById("loginModal").style.display = "flex"; }
+    function closeLogin() { document.getElementById("loginModal").style.display = "none"; }
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+      if(user && pass) {
+        localStorage.setItem("user", user);
+        alert("Welcome " + user);
+        closeLogin();
+      } else {
+        alert("Please enter username & password");
+      }
+    }
+    function logout() {
+      localStorage.removeItem("user");
+      cart = [];
+      displayCart();
+      alert("Logged out successfully");
+    }
+  </script>
+</body>
+</html>
